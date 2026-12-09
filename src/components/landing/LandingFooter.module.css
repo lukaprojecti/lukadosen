@@ -1,11 +1,11 @@
 /* Footer for site mode `landing` (CD 2027, dark). The rule is as wide as the
-   content: inside the 1280 px container, minus the page margin. */
+   content: inside the 640 px column, minus the page margin. */
 
 .footer {
   width: 100%;
-  max-width: var(--size-container);
+  max-width: var(--landing-column);
   margin: 0 auto;
-  padding: 0 var(--size-inset);
+  padding: 0 var(--space-24);
 }
 
 .inner {
@@ -36,12 +36,6 @@
 .inner a:focus-visible {
   outline: none;
   box-shadow: var(--shadow-focus);
-}
-
-@media (max-width: 1023px) {
-  .footer {
-    padding: 0 var(--space-24);
-  }
 }
 
 @media (max-width: 639px) {

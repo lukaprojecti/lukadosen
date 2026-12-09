@@ -43,10 +43,10 @@ Nie weisse Schrift auf `--accent`.
 
 | Element | Stil | Farbe |
 | --- | --- | --- |
-| Eyebrow «Hoi, Luka hier» | `t-label`: Inter 500, 13 px, Satzschreibung | `--link` |
+| Eyebrow «Hoi, Luka hier» | `t-label`: Inter 500, 13 px, Satzschreibung. Nie in Versalien, nie gesperrt (CD 2027, Label) | `--link` |
 | Titel `h1` | `t-display`: Host Grotesk 400, 64 / 52 / 38 px, Zeilenhöhe 1.0 (Mobile 1.1), Laufweite −0.03em ab 56 px, sonst −0.025em. Linksbündig, drei Zeilen | `--text-primary` |
 | `<em>` im Titel | nicht kursiv | `--link` |
-| Intro | `t-lead`: Inter 400, 24 / 20 / 18 px, Zeilenhöhe 1.4, höchstens 680 px | `--text-secondary` |
+| Intro | `t-lead`: Inter 400, 20 / 20 / 18 px, Zeilenhöhe 1.4. Auf Desktop die Tablet-Stufe, wie im Zielbild (Entscheid Luka, 09.12.2026) | `--text-secondary` |
 | Link im Intro | unterstrichen, Abstand 3 px, Hover nur Farbe | `--link`, Hover `--link-hover` |
 | Fusszeile | `t-small`: Inter 400, 14 px | `--text-tertiary` |
 | `/legal` Seitentitel | `t-h2`: Host Grotesk 400, 32 px | `--text-primary` |
@@ -60,17 +60,17 @@ Breiten: Desktop ab 1024 px, Tablet 640 bis 1023 px, Mobile unter 640 px.
 - Pillen, 44 px hoch (`--size-control-lg`), Inter 500, 15 px, Abstand 12 px, `--radius-full`.
 - Primär «Call buchen» steht zuerst: `--accent`, Schrift `--on-accent`, Hover `--accent-hover`, gedrückt `--accent-pressed`. Genau ein Button in `--accent`.
 - Sekundär «Projecti besuchen», «Vernetze dich»: ohne Fläche, Rand 1 px innen in `--accent-strong`, Schrift `--text-primary`, Icon `--accent-strong`, Hover Fläche `--bg-hover`.
-- Icons: Lucide, 16 px, Strich 1.5 (`calendar`, `arrow-up-right`, `linkedin`), inline in `src/components/landing/icons.tsx`.
+- Icons: Lucide, 16 px, Strich 1.5 (`calendar`, `arrow-up-right`), inline in `src/components/landing/icons.tsx`. LinkedIn als «in» aus einfachen Strichen, nicht als Lucide-Umriss, damit keine Doppellinie entsteht.
 - Zustände ändern nur die Farbe, in 100 ms (`--dur-fast`). Nichts hebt sich, nichts schrumpft. Fokus: `--shadow-focus` (Ring in `--green-400`).
 
 ## Layout
 
 - Keine Kopfzeile, keine Navigation. Die Startseite beginnt mit dem Porträt.
-- Container `--size-container` (1280 px), Seitenrand 32 / 24 / 20 px, linksbündig.
+- Spalte `--landing-column` (640 px), zentriert, Seitenrand 24 / 24 / 20 px, Text darin linksbündig. Abweichung vom Briefing (1280 px, linksbündig): Luka bevorzugt die schmale Spalte von vorher (Entscheid 09.12.2026).
 - Reihenfolge: Porträt 96 × 96 px mit `--radius-lg`, 32 px, Eyebrow, 16 px, Titel, 32 px, Intro, 48 px, Buttons.
 - Inhalt vertikal mittig über der Fusszeile, mindestens 128 px oben (Mobile 96 px) und 96 px unten.
-- Fusszeile im selben Container: Trennlinie `--border-hairline` so breit wie der Inhalt. Links «© {Jahr} The Luka Dosen Labs» (Jahr aus dem Datum), rechts «Impressum & Datenschutz». Auf Mobile untereinander.
-- `/legal`: derselbe Container, oben ein Link «Zurück» zur Startseite, Fusszeile wie oben.
+- Fusszeile in derselben Spalte: Trennlinie `--border-hairline` so breit wie der Inhalt. Links «© {Jahr} The Luka Dosen Labs» (Jahr aus dem Datum), rechts «Impressum & Datenschutz». Auf Mobile untereinander.
+- `/legal`: dieselbe Spalte, oben ein Link «Zurück» zur Startseite, Fusszeile wie oben.
 
 ## Bewegung
 
