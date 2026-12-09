@@ -3,6 +3,7 @@ import Image from "next/image";
 import { landingContent as c } from "@/lib/landingContent";
 import { Icon } from "./icons";
 import LandingFooter from "./LandingFooter";
+import LandingJsonLd from "./LandingJsonLd";
 import styles from "./LandingPage.module.css";
 
 /**
@@ -27,6 +28,7 @@ export function LandingTitle({ lines, accent }: { lines: string[]; accent: strin
 export default function LandingPage() {
   return (
     <div className={styles.page} data-schimmer>
+      <LandingJsonLd />
       <main className={styles.main}>
         <div className={styles.content}>
           <Image

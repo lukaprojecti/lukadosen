@@ -12,6 +12,7 @@ export const metadata: Metadata = buildMetadata({
     : "Imprint and legal information for the website of Luka Došen.",
   absoluteTitle: true,
   noIndex: true,
+  path: "/legal",
 });
 
 export default function LegalLayout({ children }: { children: React.ReactNode }) {
