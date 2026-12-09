@@ -1,6 +1,6 @@
 /* German privacy policy and imprint, shown on /legal in site mode `landing`.
    Content mirrors the English version in page.tsx. Layout: CD 2027, dark
-   (t-h2 page title, t-h3/t-h4 section titles, t-prose body, at most 680 px). */
+   (t-h2 page title, t-h3/t-h4 section titles, t-prose body, in the 640 px column). */
 
 import styles from "./LegalDe.module.css";
 

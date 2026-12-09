@@ -45,6 +45,9 @@
 h1.title {
   color: var(--text-primary);
   margin: 0;
+  /* A line that no longer fits the 592 px column (404 title) wraps evenly
+     instead of leaving one word alone. */
+  text-wrap: balance;
 }
 
 .title em {
@@ -54,7 +57,7 @@ h1.title {
 
 /* t-lead at its tablet step (20 px) also on desktop, as in the target design:
    the 24 px step was too loud in the narrow column. Muted on purpose. */
-.intro {
+p.intro {
   margin-top: var(--space-32);
   color: var(--text-secondary);
   font-size: 20px;
@@ -169,7 +172,7 @@ h1.title {
     letter-spacing: -0.025em;
   }
 
-  .intro {
+  p.intro {
     font-size: 18px;
   }
 }
