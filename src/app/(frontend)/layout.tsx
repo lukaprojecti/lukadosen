@@ -48,10 +48,6 @@ export const metadata: Metadata = {
     template: "%s | LUKA",
   },
   description: HOME_DESCRIPTION,
-  icons: {
-    icon: [{ url: "/2026-lukadosen-favicon.png", type: "image/png", sizes: "32x32" }],
-    apple: [{ url: "/2026-lukadosen-favicon.png" }],
-  },
   openGraph: {
     type: "website",
     locale: OG_LOCALE,
