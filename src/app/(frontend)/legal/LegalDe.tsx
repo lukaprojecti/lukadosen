@@ -1,50 +1,18 @@
 /* German privacy policy and imprint, shown on /legal in site mode `landing`.
-   Content mirrors the English version in page.tsx. */
+   Content mirrors the English version in page.tsx. Layout: CD 2027, dark
+   (t-h2 page title, t-h3/t-h4 section titles, t-prose body, at most 680 px). */
 
-/* ── Shared styles (same as page.tsx) ── */
+import styles from "./LegalDe.module.css";
 
-const badgeStyle: React.CSSProperties = {
-  display: "inline-block",
-  fontSize: 13,
-  fontWeight: 300,
-  letterSpacing: "0.01em",
-  padding: "4px 12px",
-  borderRadius: "var(--radius)",
-  backgroundColor: "var(--border)",
-  color: "var(--foreground)",
-};
-
-const bodyParagraph: React.CSSProperties = {
-  fontSize: 15,
-  fontWeight: 300,
-  lineHeight: 1.8,
-  color: "var(--foreground)",
-  marginTop: 16,
-};
-
-const h3Style: React.CSSProperties = {
-  fontSize: 18,
-  fontWeight: 300,
-  letterSpacing: "-0.005em",
-  marginTop: 40,
-  marginBottom: 4,
-  color: "var(--foreground)",
-};
-
-const listStyle: React.CSSProperties = {
-  ...bodyParagraph,
-  paddingLeft: 20,
-  listStyle: "disc",
-};
-
-const listItemStyle: React.CSSProperties = {
-  marginBottom: 6,
-};
-
-const linkStyle: React.CSSProperties = {
-  color: "var(--foreground)",
-  textUnderlineOffset: "3px",
-};
+/** Section number as a label above the title (no dash between them). */
+function SectionTitle({ num, children }: { num: string; children: React.ReactNode }) {
+  return (
+    <div className={styles.sectionTitle}>
+      <p className={`t-label ${styles.num}`}>{num}</p>
+      <h3 className={`t-h4 ${styles.h3}`}>{children}</h3>
+    </div>
+  );
+}
 
 const ADDRESS = `The Luka Dosen Labs
 Bahnhofstrasse 11
@@ -55,143 +23,133 @@ export default function LegalDe() {
   return (
     <main>
       {/* Header */}
-      <section style={{ paddingTop: 80, paddingBottom: 40 }}>
-        <span style={badgeStyle}>Rechtliches</span>
-        <h1
-          style={{
-            marginTop: 20,
-            fontSize: "clamp(36px, 5vw, 56px)",
-            fontWeight: 300,
-            letterSpacing: "-0.02em",
-            lineHeight: 1.1,
-          }}
-        >
-          Datenschutzerklärung &amp; Impressum
-        </h1>
-      </section>
+      <div className={styles.header}>
+        <p className={`t-label ${styles.num}`}>Rechtliches</p>
+        <h1 className={`t-h2 ${styles.h1}`}>Datenschutzerklärung &amp; Impressum</h1>
+      </div>
 
       {/* Datenschutzerklärung */}
-      <section style={{ paddingBottom: 64, maxWidth: 720 }}>
-        <h2 style={{ marginBottom: 16 }}>Datenschutzerklärung</h2>
+      <section className={styles.section}>
+        <h2 className={`t-h3 ${styles.h2}`}>Datenschutzerklärung</h2>
 
-        <h3 style={h3Style}>01 — Wer sind wir?</h3>
-        <p style={bodyParagraph}>&copy; The Luka Dosen Labs | Landquart, 07.01.2025</p>
-        <p style={bodyParagraph}>
+        <SectionTitle num="01">Wer sind wir?</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>&copy; The Luka Dosen Labs | Landquart, 07.01.2025</p>
+        <p className={`t-prose ${styles.p}`}>
           Für die Datenbearbeitungen nach dieser Datenschutzerklärung ist grundsätzlich folgendes
           Unternehmen verantwortlich (&laquo;wir&raquo; oder &laquo;uns&raquo;):
         </p>
-        <p style={{ ...bodyParagraph, whiteSpace: "pre-line" }}>{ADDRESS}</p>
+        <p className={`t-prose ${styles.p} ${styles.pre}`}>{ADDRESS}</p>
 
-        <h3 style={h3Style}>02 — Welche Personendaten bearbeiten wir und zu welchen Zwecken?</h3>
-        <p style={bodyParagraph}>
+        <SectionTitle num="02">Welche Personendaten bearbeiten wir und zu welchen Zwecken?</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>
           Wir bearbeiten je nach Anlass und Zweck unterschiedliche Personendaten.
         </p>
-        <p style={bodyParagraph}>
+        <p className={`t-prose ${styles.p}`}>
           Wir erheben Ihre Personendaten grundsätzlich direkt bei Ihnen, zum Beispiel wenn Sie uns
           Personendaten übermitteln, unsere Dienstleistungen nutzen oder mit uns kommunizieren. Das
           ist etwa der Fall, wenn Sie bei der Eröffnung eines Benutzerkontos Ihre E-Mail-Adresse,
           Vor- und Nachnamen, Adresse und Wohnort angeben.
         </p>
-        <p style={bodyParagraph}>
+        <p className={`t-prose ${styles.p}`}>
           Personendaten können auch aus anderen Quellen stammen. Dies gilt insbesondere für folgende
           Daten und Quellen:
         </p>
-        <ul style={listStyle}>
-          <li style={listItemStyle}>
+        <ul className={`t-prose ${styles.p} ${styles.list}`}>
+          <li>
             Angaben aus öffentlichen Registern, etwa Betreibungsregistern, und von Behörden
           </li>
-          <li style={listItemStyle}>
+          <li>
             Angaben von privaten Informationsdienstleistern, etwa Wirtschaftsauskunfteien
           </li>
-          <li style={listItemStyle}>
+          <li>
             Anbieter von Online-Diensten, etwa Anbieter von Internet-Analysediensten, die auf
             unserer Website Angaben erheben und für Auswertungen nutzen (Näheres im Abschnitt
             &laquo;Wie bearbeiten wir Personendaten im Zusammenhang mit Websites, Apps und
             E-Mail-Newslettern?&raquo;)
           </li>
-          <li style={listItemStyle}>
+          <li>
             Angaben von Finanzdienstleistern, wenn Sie Zahlungen an uns leisten
           </li>
-          <li style={listItemStyle}>
+          <li>
             Angaben, die wir von einem Unternehmen erhalten, für das Sie tätig sind, etwa Name,
             Kontaktangaben, Titel und Funktion
           </li>
-          <li style={listItemStyle}>
+          <li>
             Angaben über Sie, die uns andere Personen mitteilen, etwa im Rahmen von behördlichen
             oder gerichtlichen Verfahren oder in der Kommunikation mit uns
           </li>
         </ul>
-        <p style={bodyParagraph}>
+        <p className={`t-prose ${styles.p}`}>
           Wir bearbeiten Ihre Personendaten in erster Linie, um unsere Dienstleistungen anzubieten,
           sowie für die folgenden Zwecke und für weitere Zwecke, die wir Ihnen gesondert mitteilen
           oder die erkennbar sind:
         </p>
-        <ul style={listStyle}>
-          <li style={listItemStyle}>Kommunikation mit Ihnen und mit Dritten</li>
-          <li style={listItemStyle}>
+        <ul className={`t-prose ${styles.p} ${styles.list}`}>
+          <li>Kommunikation mit Ihnen und mit Dritten</li>
+          <li>
             Bereitstellung, Verwaltung, Sicherheit und Personalisierung von Websites, Apps,
             Online-Angeboten und weiterer Infrastruktur
           </li>
-          <li style={listItemStyle}>Abschluss und Abwicklung von Verträgen mit Ihnen</li>
-          <li style={listItemStyle}>
+          <li>Abschluss und Abwicklung von Verträgen mit Ihnen</li>
+          <li>
             Abschluss und Abwicklung von Verträgen mit unseren Lieferanten, Kunden und
             Geschäftspartnern, mit denen Sie in Verbindung stehen, sowie Pflege der
             Kundenbeziehungen
           </li>
-          <li style={listItemStyle}>
+          <li>
             Werbe- und Marketingzwecke, etwa die Durchführung von Anlässen, Wettbewerben und
             ähnlichen Aktivitäten, sowie der Versand gezielter Informationen und
             Marketingmitteilungen per Post und über elektronische Kanäle (sofern die empfangende
             Person der Direktwerbung nicht widersprochen hat)
           </li>
-          <li style={listItemStyle}>
+          <li>
             Vorbereitung und Abwicklung von Unternehmenskäufen und -verkäufen sowie ähnlichen
             Transaktionen
           </li>
-          <li style={listItemStyle}>Verwaltung und Unterhalt unserer IT und weiterer Ressourcen</li>
-          <li style={listItemStyle}>
+          <li>Verwaltung und Unterhalt unserer IT und weiterer Ressourcen</li>
+          <li>
             Buchhaltung, Archivierung, Schulung und weitere administrative Zwecke
           </li>
-          <li style={listItemStyle}>Überprüfung und Verbesserung unserer internen Abläufe</li>
-          <li style={listItemStyle}>
+          <li>Überprüfung und Verbesserung unserer internen Abläufe</li>
+          <li>
             Gewährleistung der Sicherheit unserer Mitarbeitenden sowie unserer Gebäude und
             Räumlichkeiten
           </li>
-          <li style={listItemStyle}>
+          <li>
             Prüfung und Einhaltung gesetzlicher Pflichten, einschliesslich Anordnungen von
             Gerichten oder Behörden
           </li>
-          <li style={listItemStyle}>
+          <li>
             Compliance sowie Erkennung, Untersuchung und Verhinderung von Missbrauch
           </li>
-          <li style={listItemStyle}>
+          <li>
             Durchsetzung unserer Ansprüche und jener verbundener Unternehmen sowie Abwehr von
             Ansprüchen gegen uns, unsere Mitarbeitenden, verbundene Unternehmen sowie unsere
             Vertrags- und Geschäftspartner vor Gerichten und Behörden im In- und Ausland
           </li>
         </ul>
 
-        <h3 style={h3Style}>03 — Wem geben wir Ihre Personendaten bekannt?</h3>
-        <p style={bodyParagraph}>
+        <SectionTitle num="03">Wem geben wir Ihre Personendaten bekannt?</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>
           Unsere Mitarbeitenden haben Zugriff auf Personendaten, soweit dies für die beschriebenen
           Zwecke und für die Tätigkeit der jeweiligen Mitarbeitenden erforderlich ist. Dazu gehören
           auch Mitarbeitende in Support und Marketing. Sie handeln nach unseren Weisungen und sind
           im Umgang mit Ihren Personendaten zu Vertraulichkeit und Verschwiegenheit verpflichtet.
         </p>
-        <p style={bodyParagraph}>
+        <p className={`t-prose ${styles.p}`}>
           Wir können Ihre Personendaten auch Dritten bekanntgeben, wenn wir deren Dienstleistungen
           in Anspruch nehmen möchten (z. B. IT-Dienstleister). Es ist auch möglich, dass
           Personendaten anderen Unternehmen für deren eigene Zwecke bekanntgegeben werden. In
           solchen Fällen ist die empfangende Stelle datenschutzrechtlich selbst verantwortlich. Dies
           betrifft zum Beispiel folgende Fälle:
         </p>
-        <ul style={listStyle}>
-          <li style={listItemStyle}>
+        <ul className={`t-prose ${styles.p} ${styles.list}`}>
+          <li>
             Wenn wir Transaktionen wie Fusionen oder den Erwerb oder Verkauf einzelner
             Unternehmensteile oder Vermögenswerte prüfen oder durchführen, müssen wir in diesem
             Zusammenhang Personendaten an ein anderes Unternehmen übermitteln.
           </li>
-          <li style={listItemStyle}>
+          <li>
             Wir können Ihre Personendaten Dritten (z. B. Gerichten und Behörden im In- und Ausland)
             bekanntgeben, wenn das Gesetz dies verlangt. Wir behalten uns zudem vor, Ihre
             Personendaten zu bearbeiten, um einer gerichtlichen Anordnung nachzukommen, rechtliche
@@ -199,14 +157,14 @@ export default function LegalDe() {
             Gründen für notwendig halten. Dabei können wir Personendaten auch weiteren
             Verfahrensbeteiligten bekanntgeben.
           </li>
-          <li style={listItemStyle}>
+          <li>
             Wir können Forderungen gegen Sie an andere Unternehmen abtreten, etwa an
             Inkassounternehmen.
           </li>
         </ul>
 
-        <h3 style={h3Style}>04 — Wann geben wir Ihre Personendaten ins Ausland bekannt?</h3>
-        <p style={bodyParagraph}>
+        <SectionTitle num="04">Wann geben wir Ihre Personendaten ins Ausland bekannt?</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>
           Die Empfänger Ihrer Personendaten können sich auch im Ausland befinden, auch ausserhalb
           der Schweiz, der EU und des Europäischen Wirtschaftsraums (EWR). Die betreffenden Länder
           verfügen möglicherweise nicht über Gesetze, die Ihre Personendaten im gleichen Umfang
@@ -218,11 +176,8 @@ export default function LegalDe() {
           Personendaten wünschen.
         </p>
 
-        <h3 style={h3Style}>
-          05 — Wie bearbeiten wir Personendaten im Zusammenhang mit Websites, Apps und
-          E-Mail-Newslettern?
-        </h3>
-        <p style={bodyParagraph}>
+        <SectionTitle num="05">Wie bearbeiten wir Personendaten im Zusammenhang mit Websites, Apps und E-Mail-Newslettern?</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>
           Wenn Sie unsere Website und App besuchen oder nutzen, bearbeiten wir technische Daten,
           etwa Angaben zum Zeitpunkt des Zugriffs, zur Dauer des Besuchs, zu den aufgerufenen
           Seiten und zum verwendeten Gerät. Dies ermöglicht uns, die Website bereitzustellen, dient
@@ -237,7 +192,7 @@ export default function LegalDe() {
           auf diese Werbung auszuwerten; der jeweilige Partner erhält dabei jedoch keine
           Personendaten.
         </p>
-        <p style={bodyParagraph}>
+        <p className={`t-prose ${styles.p}`}>
           Wir setzen auch Cookies von Drittanbietern ein, damit diese die für ihre Dienste
           erforderlichen Angaben erheben können. Auch von ihnen erhalten wir keine Personendaten;
           die Drittanbieter erheben jedoch Angaben über Ihre Nutzung unserer Website, um ihre
@@ -262,45 +217,45 @@ export default function LegalDe() {
             href="https://tools.google.com/dlpage/gaoptout"
             target="_blank"
             rel="noopener noreferrer"
-            style={linkStyle}
+            className={styles.link}
           >
             https://tools.google.com/dlpage/gaoptout
           </a>{" "}
           verfügbar ist.
         </p>
-        <p style={bodyParagraph}>
+        <p className={`t-prose ${styles.p}`}>
           Wenn wir Newsletter per E-Mail versenden, können wir feststellen, ob und wann Sie die
           E-Mail geöffnet haben. So können wir Ihre Nutzung der E-Mail auswerten und unsere Angebote
           besser auf Ihre Interessen abstimmen. Sie können diese Datenbearbeitung in Ihrem
           E-Mail-Programm unterbinden.
         </p>
-        <p style={bodyParagraph}>
+        <p className={`t-prose ${styles.p}`}>
           Sie können den Einsatz der genannten Technologien verhindern: In Ihrem Browser können Sie
           die Annahme von Cookies über die Einstellungen unterbinden und gespeicherte Cookies
           löschen, und Sie können Apps deinstallieren oder so konfigurieren, dass Cookies nicht
           verwendet oder abgelehnt werden. Ihr E-Mail-Programm können Sie zudem so einstellen, dass
           keine Angaben über die Nutzung der E-Mail übermittelt werden.
         </p>
-        <p style={bodyParagraph}>
+        <p className={`t-prose ${styles.p}`}>
           Wenn Sie Cookies nicht akzeptieren, die für die reibungslose Nutzung unserer
           Webanwendung gesetzt werden, kann es bei der Nutzung der Webanwendung zu Fehlern kommen.
         </p>
 
-        <h3 style={h3Style}>06 — Wie lange bewahren wir Ihre Personendaten auf?</h3>
-        <p style={bodyParagraph}>
+        <SectionTitle num="06">Wie lange bewahren wir Ihre Personendaten auf?</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>
           Wir bewahren Ihre Personendaten in personenbezogener Form so lange auf, wie es für den
           konkreten Zweck, für den wir sie erhoben haben, erforderlich ist. Bei Verträgen ist dies
           in der Regel mindestens für die Dauer des Vertragsverhältnisses der Fall.
         </p>
-        <p style={bodyParagraph}>
+        <p className={`t-prose ${styles.p}`}>
           Wir bewahren Personendaten zudem auf, wenn wir ein berechtigtes Interesse daran haben,
           etwa zu Dokumentations- und Beweiszwecken sowie zur Wahrung und Abwehr rechtlicher
           Ansprüche. Ausserdem bewahren wir Ihre Personendaten auf, solange sie einer gesetzlichen
           Aufbewahrungspflicht unterliegen.
         </p>
 
-        <h3 style={h3Style}>07 — Wie schützen wir Ihre Personendaten?</h3>
-        <p style={bodyParagraph}>
+        <SectionTitle num="07">Wie schützen wir Ihre Personendaten?</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>
           Wir treffen angemessene technische Sicherheitsmassnahmen (etwa Verschlüsselung,
           Pseudonymisierung, Protokollierung, Zugriffsbeschränkungen und Datensicherung) und
           organisatorische Massnahmen (etwa Weisungen an unsere Mitarbeitenden,
@@ -310,10 +265,8 @@ export default function LegalDe() {
           Zugriff entgegenzuwirken.
         </p>
 
-        <h3 style={h3Style}>
-          08 — Welche Rechte haben Sie im Zusammenhang mit der Bearbeitung Ihrer Personendaten?
-        </h3>
-        <p style={bodyParagraph}>
+        <SectionTitle num="08">Welche Rechte haben Sie im Zusammenhang mit der Bearbeitung Ihrer Personendaten?</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>
           Sie können Datenbearbeitungen jederzeit widersprechen, insbesondere Datenbearbeitungen im
           Zusammenhang mit Direktwerbung (z. B. gegen Werbe-E-Mails). Nach dem für Sie anwendbaren
           Recht haben Sie zudem das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der
@@ -324,17 +277,17 @@ export default function LegalDe() {
           wird. Sie können zudem bei der zuständigen Datenschutzbehörde Beschwerde einreichen.
         </p>
 
-        <h3 style={h3Style}>09 — Was ist ausserdem zu beachten?</h3>
-        <p style={bodyParagraph}>
+        <SectionTitle num="09">Was ist ausserdem zu beachten?</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>
           Bei der Bearbeitung Ihrer Personendaten stützen wir uns insbesondere auf folgende
           Rechtsgrundlagen:
         </p>
-        <ul style={listStyle}>
-          <li style={listItemStyle}>
+        <ul className={`t-prose ${styles.p} ${styles.list}`}>
+          <li>
             Die Erfüllung eines Vertrags mit der betroffenen Person oder vorvertragliche Massnahmen
             auf deren Anfrage
           </li>
-          <li style={listItemStyle}>
+          <li>
             Berechtigte Interessen; dazu gehören zum Beispiel das Interesse an der Kundenpflege und
             der Kommunikation mit Kunden auch ausserhalb eines Vertrags; an Marketingaktivitäten;
             daran, unsere Kunden und weitere Personen besser kennenzulernen; an der Verbesserung
@@ -349,10 +302,10 @@ export default function LegalDe() {
             oder Abwehr rechtlicher Ansprüche unter Einhaltung des Schweizer Rechts und interner
             Regeln
           </li>
-          <li style={listItemStyle}>Eine Einwilligung, sofern wir diese gesondert einholen</li>
-          <li style={listItemStyle}>Die Pflicht zur Einhaltung gesetzlicher Vorschriften</li>
+          <li>Eine Einwilligung, sofern wir diese gesondert einholen</li>
+          <li>Die Pflicht zur Einhaltung gesetzlicher Vorschriften</li>
         </ul>
-        <p style={bodyParagraph}>
+        <p className={`t-prose ${styles.p}`}>
           Grundsätzlich besteht keine Pflicht, uns Personendaten bekanntzugeben, es sei denn, Sie
           stehen mit uns in einem Vertragsverhältnis, das eine solche Pflicht begründet. Wir müssen
           jedoch die Personendaten erheben und bearbeiten, die für die Begründung und Abwicklung
@@ -366,28 +319,28 @@ export default function LegalDe() {
       </section>
 
       {/* Impressum */}
-      <section style={{ paddingBottom: 80, maxWidth: 720 }}>
-        <h2 style={{ marginBottom: 16 }}>Impressum</h2>
+      <section className={styles.section}>
+        <h2 className={`t-h3 ${styles.h2}`}>Impressum</h2>
 
-        <h3 style={h3Style}>01 — Kontaktadresse</h3>
-        <p style={{ ...bodyParagraph, whiteSpace: "pre-line" }}>{ADDRESS}</p>
-        <p style={bodyParagraph}>
+        <SectionTitle num="01">Kontaktadresse</SectionTitle>
+        <p className={`t-prose ${styles.p} ${styles.pre}`}>{ADDRESS}</p>
+        <p className={`t-prose ${styles.p}`}>
           E-Mail:{" "}
-          <a href="mailto:hello@lukadosen.ch" style={linkStyle}>
-            hello@lukadosen.ch
+          <a href="mailto:luka@projecti.ch" className={styles.link}>
+            luka@projecti.ch
           </a>
           <br />
           Web:{" "}
-          <a href="https://www.lukadosen.ch" target="_blank" rel="noopener noreferrer" style={linkStyle}>
-            www.lukadosen.ch
+          <a href="https://lukadosen.ch" className={styles.link}>
+            lukadosen.ch
           </a>
         </p>
 
-        <h3 style={h3Style}>02 — Vertretungsberechtigte Personen</h3>
-        <p style={bodyParagraph}>Luka Došen</p>
+        <SectionTitle num="02">Vertretungsberechtigte Personen</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>Luka Došen</p>
 
-        <h3 style={h3Style}>03 — Handelsregistereintrag</h3>
-        <p style={bodyParagraph}>
+        <SectionTitle num="03">Handelsregistereintrag</SectionTitle>
+        <p className={`t-prose ${styles.p}`}>
           Eingetragener Firmenname: The Luka Dosen Labs
           <br />
           UID: CHE-461.710.564
