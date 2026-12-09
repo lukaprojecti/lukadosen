@@ -42,7 +42,7 @@
 }
 
 /* t-display: Host Grotesk 400, 64 px, line height 1.0, tracking -0.03em. */
-.title {
+h1.title {
   color: var(--text-primary);
   margin: 0;
 }
@@ -155,7 +155,7 @@
     padding-right: var(--space-24);
   }
 
-  .title {
+  h1.title {
     font-size: 52px;
     letter-spacing: -0.025em;
   }
@@ -171,7 +171,7 @@
     padding: var(--space-96) 20px var(--space-96);
   }
 
-  .title {
+  h1.title {
     font-size: 38px;
     line-height: 1.1;
     letter-spacing: -0.025em;
