@@ -51,7 +51,7 @@ Nie weisse Schrift auf `--accent`.
 | Fusszeile | `t-small`: Inter 400, 14 px | `--text-tertiary` |
 | `/legal` Seitentitel | `t-h2`: Host Grotesk 400, 32 px | `--text-primary` |
 | `/legal` Abschnitte | `t-h3`, `t-h4` (Inter 500), Nummer als `t-label` darüber | `--text-primary`, Nummer `--link` |
-| `/legal` Fliesstext | `t-prose`: Inter 400, 17 px, Zeilenhöhe 1.65, höchstens 680 px | `--text-secondary` |
+| `/legal` Fliesstext | `t-prose`: Inter 400, 17 px, Zeilenhöhe 1.65, so breit wie die Spalte (592 px) | `--text-secondary` |
 
 Breiten: Desktop ab 1024 px, Tablet 640 bis 1023 px, Mobile unter 640 px.
 

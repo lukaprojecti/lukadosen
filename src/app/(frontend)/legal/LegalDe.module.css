@@ -1,8 +1,7 @@
-/* /legal in site mode `landing`, CD 2027 dark. Text at most 680 px wide. */
+/* /legal in site mode `landing`, CD 2027 dark. The 640 px column (LandingShell) is the measure. */
 
 .header {
   padding: var(--space-48) 0 var(--space-64);
-  max-width: var(--size-measure);
 }
 
 .h1 {
@@ -11,7 +10,6 @@
 }
 
 .section {
-  max-width: var(--size-measure);
   padding-bottom: var(--space-64);
 }
 
