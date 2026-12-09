@@ -4,6 +4,7 @@ import { landingContent as c } from "@/lib/landingContent";
 import { Icon } from "./icons";
 import LandingFooter from "./LandingFooter";
 import LandingJsonLd from "./LandingJsonLd";
+import TrackedLink from "./TrackedLink";
 import styles from "./LandingPage.module.css";
 
 /**
@@ -55,16 +56,17 @@ export default function LandingPage() {
 
           <nav aria-label="Kontakt" className={styles.buttons}>
             {c.links.map((link) => (
-              <a
+              <TrackedLink
                 key={link.href}
                 href={link.href}
+                trackingId={link.trackingId}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${styles.button} ${link.variant === "primary" ? styles.primary : styles.secondary}`}
               >
                 <Icon name={link.icon} />
                 {link.label}
-              </a>
+              </TrackedLink>
             ))}
           </nav>
         </div>
