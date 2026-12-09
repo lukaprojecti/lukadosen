@@ -1,0 +1,44 @@
+/* Aus dem Paket «2026-12-09 lukadosen.ch CD 2027», tokens/lukadosen-theme-dunkel.css.
+   Werte unverändert, Selektoren auf html[data-site-mode="landing"] begrenzt (siehe projecti-tokens.css). */
+
+/* lukadosen.ch: dunkle Fassung des Projecti Corporate Design 2027.
+   Stand 09.12.2026. Wird NACH projecti-tokens.css geladen und überschreibt nur Rollen.
+   Regel: keine neuen Farbwerte. Jede Rolle zeigt auf eine bestehende Stufe der Reihen neutral und green.
+   Kontraste gerechnet auf --bg-page (#101713), in Klammern auf --bg-surface (#202723). */
+
+html[data-site-mode="landing"] {
+  /* Flächen */
+  --bg-page: var(--neutral-900);      /* #101713 */
+  --bg-subtle: var(--neutral-900);    /* keine zweite Grundfläche auf einer Ein-Seiten-Seite */
+  --bg-surface: var(--neutral-800);   /* #202723, nur falls eine Fläche nötig wird */
+  --bg-hover: var(--neutral-800);     /* Hover der sekundären Buttons */
+  --bg-selected: var(--neutral-700);
+
+  /* Text, vier Stufen */
+  --text-primary: var(--neutral-0);     /* 18.2 zu 1 (15.3) */
+  --text-secondary: var(--neutral-300); /* 11.2 zu 1 (9.4), bewusst gedämpft: Lesetext soll nicht leuchten (Luka, 09.12.2026) */
+  --text-tertiary: var(--neutral-300);  /* 11.2 zu 1 (9.4) */
+  --text-quaternary: var(--neutral-400);/* 4.8 zu 1, auf --bg-surface nur 4.0: dort nicht verwenden */
+  --text-disabled: var(--neutral-600);  /* trägt nie Information */
+
+  /* Grün: drei Aufgaben wie im hellen CD */
+  --accent: var(--green-500);           /* Buttonfläche #04d286, unverändert */
+  --on-accent: var(--neutral-900);      /* 9.2 zu 1 auf --accent. Nie Weiss auf --accent */
+  --accent-strong: var(--green-400);    /* Zeichen und Linien in Grün: 11.4 zu 1. green-600 hätte nur 3.9 */
+  --link: var(--green-400);             /* Textlinks und Label */
+  --link-hover: var(--green-300);
+  --focus-ring: var(--green-400);
+  --shadow-focus: 0 0 0 2px var(--neutral-900), 0 0 0 4px var(--green-400);
+
+  /* Linien */
+  --border-hairline: var(--neutral-700); /* Trennlinien */
+  --border-strong: var(--neutral-400);   /* Rand der sekundären Buttons, 4.8 zu 1 */
+  --border-control: var(--neutral-400);
+
+  color-scheme: dark;
+}
+
+html[data-site-mode="landing"], html[data-site-mode="landing"] body { background: var(--bg-page); color: var(--text-primary); }
+
+/* Die Auszeichnung im Titel (<em>) ist keine Kursive, sondern grün (Luka, 09.12.2026) */
+html[data-site-mode="landing"] h1 em { font-style: normal; color: var(--link); }

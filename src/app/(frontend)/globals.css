@@ -63,7 +63,7 @@ html[data-site-mode="landing"],
 html[data-site-mode="landing"] body {
   height: auto;
   overflow: auto;
-  background: var(--canvas); /* from landing-tokens.css */
+  background: var(--bg-page); /* CD 2027 theme, src/styles/cd-2027 */
 }
 
 body {

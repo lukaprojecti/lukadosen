@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
+import "@/styles/cd-2027/projecti-tokens.css";
+import "@/styles/cd-2027/lukadosen-theme-dunkel.css";
 import "./landing-tokens.css";
 import Sidebar from "@/components/Sidebar";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -10,13 +12,33 @@ import configPromise from "@payload-config";
 import { SITE_MODE, isLanding } from "@/lib/siteMode";
 import { SITE_NAME, SITE_URL, OG_IMAGE, OG_LOCALE, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/seo";
 
+// Nohemi only serves the dormant full mode. Not preloaded, so landing mode
+// never downloads it (the browser fetches a font file only when it is used).
 const nohemi = localFont({
   src: [
     { path: "../../fonts/Nohemi-Light.woff", weight: "300", style: "normal" },
     { path: "../../fonts/Nohemi-SemiBold.woff", weight: "600", style: "normal" },
   ],
   display: "swap",
+  preload: false,
   variable: "--font-nohemi",
+});
+
+// CD 2027 (landing mode). Host Grotesk carries the title in the first screen
+// and is preloaded. Inter is subset to Latin, keeping opsz, calt, cv05, tnum.
+const hostGrotesk = localFont({
+  src: "../../fonts/cd-2027/HostGrotesk-Variable.woff2",
+  weight: "300 800",
+  display: "swap",
+  variable: "--font-host-grotesk",
+});
+
+const inter = localFont({
+  src: "../../fonts/cd-2027/InterVariable-latin.woff2",
+  weight: "100 900",
+  display: "swap",
+  preload: false,
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
@@ -47,8 +69,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Dark browser chrome (mobile address bar) on the landing page.
-export const viewport: Viewport = isLanding ? { themeColor: "#0e1411" } : {};
+// Dark browser chrome (mobile address bar) on the landing page: --neutral-900.
+export const viewport: Viewport = isLanding ? { themeColor: "#101713" } : {};
 
 export default async function RootLayout({
   children,
@@ -79,8 +101,12 @@ export default async function RootLayout({
   // Landing mode: no sidebar, no smooth scroll, no Payload query.
   if (isLanding) {
     return (
-      <html lang="de-CH" data-site-mode={SITE_MODE}>
-        <body className={`${nohemi.variable} antialiased`}>
+      <html
+        lang="de-CH"
+        data-site-mode={SITE_MODE}
+        className={`${hostGrotesk.variable} ${inter.variable}`}
+      >
+        <body className="antialiased">
           {analytics}
           {children}
         </body>
