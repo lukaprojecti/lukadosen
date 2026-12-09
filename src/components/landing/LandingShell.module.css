@@ -1,4 +1,4 @@
-/* /legal in site mode `landing`, CD 2027 dark. Same container as the landing page. */
+/* /legal in site mode `landing`, CD 2027 dark. Same column as the landing page. */
 
 .shell {
   min-height: 100svh;
@@ -10,9 +10,9 @@
 .content {
   flex: 1;
   width: 100%;
-  max-width: var(--size-container);
+  max-width: var(--landing-column);
   margin: 0 auto;
-  padding: var(--space-64) var(--size-inset) var(--space-96);
+  padding: var(--space-64) var(--space-24) var(--space-96);
 }
 
 .back {
@@ -33,13 +33,6 @@
 .back:focus-visible {
   outline: none;
   box-shadow: var(--shadow-focus);
-}
-
-@media (max-width: 1023px) {
-  .content {
-    padding-left: var(--space-24);
-    padding-right: var(--space-24);
-  }
 }
 
 @media (max-width: 639px) {

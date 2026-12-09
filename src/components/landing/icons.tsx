@@ -26,9 +26,11 @@ export function Icon({ name }: { name: LandingIcon | "arrow-left" }) {
     case "linkedin":
       return (
         <svg {...svgProps}>
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-          <rect width="4" height="12" x="2" y="9" />
-          <circle cx="4" cy="4" r="2" />
+          {/* "in" drawn with single strokes, like the other icons (not Lucide's outline). */}
+          <path d="M5 10v10" />
+          <path d="M5 5h.01" />
+          <path d="M11 20v-10" />
+          <path d="M11 14.5a4.5 4.5 0 0 1 9 0V20" />
         </svg>
       );
     case "calendar":

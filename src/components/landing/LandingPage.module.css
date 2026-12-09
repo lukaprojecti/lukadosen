@@ -19,9 +19,9 @@
 
 .content {
   width: 100%;
-  max-width: var(--size-container);
+  max-width: var(--landing-column);
   margin: 0 auto;
-  padding: var(--space-128) var(--size-inset) var(--space-96);
+  padding: var(--space-128) var(--space-24) var(--space-96);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -52,11 +52,12 @@ h1.title {
   color: var(--link);
 }
 
-/* t-lead: Inter 400, 24 px, line height 1.4. Muted on purpose. */
+/* t-lead at its tablet step (20 px) also on desktop, as in the target design:
+   the 24 px step was too loud in the narrow column. Muted on purpose. */
 .intro {
   margin-top: var(--space-32);
-  max-width: var(--size-measure);
   color: var(--text-secondary);
+  font-size: 20px;
 }
 
 .intro a {
@@ -150,18 +151,9 @@ h1.title {
 
 /* Tablet */
 @media (max-width: 1023px) {
-  .content {
-    padding-left: var(--space-24);
-    padding-right: var(--space-24);
-  }
-
   h1.title {
     font-size: 52px;
     letter-spacing: -0.025em;
-  }
-
-  .intro {
-    font-size: 20px;
   }
 }
 
