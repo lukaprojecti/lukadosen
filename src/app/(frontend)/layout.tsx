@@ -10,7 +10,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
 import { SITE_MODE, isLanding } from "@/lib/siteMode";
-import { SITE_NAME, SITE_URL, OG_IMAGE, OG_LOCALE, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, OG_IMAGES, OG_LOCALE, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/seo";
 
 // Nohemi only serves the dormant full mode. Not preloaded, so landing mode
 // never downloads it (the browser fetches a font file only when it is used).
@@ -55,13 +55,13 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
+    images: OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [OG_IMAGE],
+    images: OG_IMAGES,
   },
 };
 

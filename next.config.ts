@@ -5,6 +5,10 @@ const payloadCSP =
   "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; font-src 'self' data:; connect-src 'self' https:;"
 
 const nextConfig: NextConfig = {
+  // Inlined at build time: lastModified of the landing page in sitemap.xml.
+  env: {
+    BUILD_TIME: new Date().toISOString(),
+  },
   images: {
     // Letter thumbnails live in the public Supabase Storage bucket and are
     // served from its CDN. Next/Image fetches + resizes them from here.

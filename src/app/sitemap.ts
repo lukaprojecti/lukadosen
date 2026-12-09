@@ -10,9 +10,17 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = SITE_URL.replace(/\/$/, "");
 
-  // Landing mode: the landing page is the only indexable page.
+  // Landing mode: the landing page is the only indexable page (/legal is
+  // noindex). lastModified is the build time, inlined by next.config.ts.
   if (isLanding) {
-    return [{ url: `${base}/`, changeFrequency: "monthly", priority: 1 }];
+    return [
+      {
+        url: `${base}/`,
+        lastModified: process.env.BUILD_TIME ? new Date(process.env.BUILD_TIME) : undefined,
+        changeFrequency: "monthly",
+        priority: 1,
+      },
+    ];
   }
 
   // Public, indexable pages. /legal is intentionally excluded (noindex).
