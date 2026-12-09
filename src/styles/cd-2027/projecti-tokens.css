@@ -1,0 +1,168 @@
+/* Aus dem Paket «2026-12-09 lukadosen.ch CD 2027», tokens/projecti-tokens.css.
+   Werte und Schriftstile unverändert. Für lukadosen.ch nur zwei Anpassungen:
+   1. :root ist auf html[data-site-mode="landing"] begrenzt, damit der ruhende full-Modus
+      (eigene Variablen --accent, --font-sans usw.) unberührt bleibt (Luka, 09.12.2026).
+   2. Die @font-face-Regeln entfallen. Die Schriften lädt next/font im Layout, siehe
+      landing-tokens.css für die Zuordnung von --font-sans und --font-display.
+   Die Klassen .t-* bleiben global, der full-Modus verwendet sie nicht. */
+
+/* Projecti Corporate Design 2027: Tokens als CSS-Variablen.
+   Erzeugt aus tokens.json am 25.11.2026 (Fassung 6). Bei Abweichung gilt tokens.json.
+   Für die Übergabe an Code: diese Datei übernehmen oder die Werte in das Theme des Projekts eintragen.
+   Schriftdateien liegen unter fonts/ im Design System und werden im Projekt selbst eingebunden. */
+
+html[data-site-mode="landing"] {
+  /* Farbe: Rollen zuerst, dann die Reihen */
+  --bg-page: var(--neutral-25);
+  --bg-subtle: var(--neutral-50);
+  --bg-surface: var(--neutral-0);
+  --bg-hover: var(--neutral-100);
+  --bg-selected: var(--neutral-150);
+  --bg-brand: var(--green-900);
+  --bg-brand-soft: var(--green-50);
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-700);
+  --text-tertiary: var(--neutral-600);
+  --text-quaternary: var(--neutral-500);
+  --text-disabled: var(--neutral-400);
+  --text-on-brand: #ffffff;
+  --text-on-brand-muted: var(--green-200);
+  --text-on-brand-accent: var(--green-400);
+  --accent: var(--green-500);
+  --accent-hover: #02c37c;
+  --accent-pressed: #00b572;
+  --on-accent: var(--neutral-900);
+  --accent-strong: var(--green-600);
+  --link: var(--green-700);
+  --link-hover: var(--green-800);
+  --focus-ring: var(--green-600);
+  --border-hairline: var(--neutral-200);
+  --border-strong: var(--neutral-300);
+  --border-control: var(--neutral-400);
+  --border-on-brand: rgba(255, 255, 255, 0.16);
+  --status-ok: var(--green-600);
+  --status-ok-text: var(--green-700);
+  --status-ok-bg: var(--green-50);
+  --status-warn: #b37903;
+  --status-warn-text: #8a5601;
+  --status-warn-bg: #fff2d9;
+  --status-error: #db2c2b;
+  --status-error-text: #b7191c;
+  --status-error-bg: #ffefee;
+  --status-info: #2279dc;
+  --status-info-text: #0e5caf;
+  --status-info-bg: #ebf5ff;
+  --data-1: var(--green-600);
+  --data-2: var(--neutral-700);
+  --data-3: var(--green-300);
+  --data-4: var(--neutral-300);
+  --data-5: #2279dc;
+  --green-50: #edfbf2;
+  --green-100: #daf8e5;
+  --green-200: #b9f3d1;
+  --green-300: #96ecbb;
+  --green-400: #73e2a7;
+  --green-500: #04d286;
+  --green-600: #028553;
+  --green-700: #026840;
+  --green-800: #004e2f;
+  --green-900: #0a3521;
+  --green-950: #0f2318;
+  --neutral-0: #ffffff;
+  --neutral-25: #f9fcfa;
+  --neutral-50: #f4f7f5;
+  --neutral-100: #edf0ee;
+  --neutral-150: #e5e9e6;
+  --neutral-200: #dadfdc;
+  --neutral-300: #c6ccc8;
+  --neutral-400: #7e8581;
+  --neutral-500: #636b66;
+  --neutral-600: #4c5550;
+  --neutral-700: #323a35;
+  --neutral-800: #202723;
+  --neutral-900: #101713;
+  /* Schatten */
+  --shadow-surface: 0 1px 2px rgba(16, 23, 19, 0.05);
+  --shadow-popover: 0 12px 40px rgba(16, 23, 19, 0.10), 0 4px 12px rgba(16, 23, 19, 0.06), 0 0 0 1px rgba(16, 23, 19, 0.05);
+  --shadow-focus: 0 0 0 2px #f9fcfa, 0 0 0 4px #028553;
+  /* Abstände */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+  --space-160: 160px;
+  /* Masse */
+  --size-container: 1280px;
+  --size-inset: 32px;
+  --size-measure: 680px;
+  --size-header: 64px;
+  --size-control-sm: 32px;
+  --size-control-md: 40px;
+  --size-control-lg: 44px;
+  --size-app-control: 28px;
+  --size-app-row: 44px;
+  --size-app-sidebar: 244px;
+  --size-icon: 16px;
+  /* Radien */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  /* Linien */
+  --border-width: 1px;
+  --border-width-focus: 2px;
+  /* Schrift */
+  --font-sans: Inter, "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Host Grotesk", Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Bewegung */
+  --dur-fast: 100ms;
+  --dur: 250ms;
+  --ease-out: cubic-bezier(.25, .46, .45, .94);
+}
+
+/* Schriften laden. Pfade an das Projekt anpassen. Host Grotesk trägt den ersten Bildschirm und wird vorgeladen (link rel="preload").
+   Inter muss die Achse für die optische Grösse (opsz) enthalten: die Datei aus fonts/ hat sie. Aus Google Fonts nur als
+   family=Inter:opsz,wght@14..32,100..900 laden, sonst stehen grosse Inter-Stile im Textschnitt. */
+/* Geist Mono steht nur für Code. Der Browser lädt die Datei erst, wenn eine Seite Code zeigt. */
+
+/* Grundeinstellung der Schrift. Gilt für alles in Inter: unterscheidbares kleines l (cv05) und optische Grösse automatisch. */
+html[data-site-mode="landing"] { font-family: var(--font-sans); font-feature-settings: "calt", "cv05"; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+.t-tnum { font-feature-settings: "calt", "cv05", "tnum"; font-variant-numeric: tabular-nums; }
+
+/* Schriftstile. Labels stehen in Inter in Satzschreibung, nie in Versalien. Zahlen in Tabellen und Kennwerten tragen .t-tnum.
+   Titel: t-display, t-h1 und t-h2 in Host Grotesk 400, alles andere in Inter. Host Grotesk nie in einem anderen Gewicht.
+   Laufweite in Host Grotesk nach Grösse: -0.03em ab 56 px, -0.025em von 36 bis 55 px, -0.02em von 24 bis 35 px (gilt auch für die kleineren Grössen auf Tablet und Mobile). */
+/* Website und Dokumente */
+.t-display { font-family: var(--font-display); font-size: 64px; line-height: 1.0; font-weight: 400; letter-spacing: -0.03em; font-feature-settings: normal; }
+.t-h1 { font-family: var(--font-display); font-size: 48px; line-height: 1.05; font-weight: 400; letter-spacing: -0.025em; font-feature-settings: normal; }
+.t-h2 { font-family: var(--font-display); font-size: 32px; line-height: 1.15; font-weight: 400; letter-spacing: -0.02em; font-feature-settings: normal; }
+.t-h3 { font-family: var(--font-sans); font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em; }
+.t-h4 { font-family: var(--font-sans); font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: -0.012em; }
+.t-lead { font-family: var(--font-sans); font-size: 24px; line-height: 1.4; font-weight: 400; letter-spacing: -0.012em; }
+.t-prose { font-family: var(--font-sans); font-size: 17px; line-height: 1.65; font-weight: 400; letter-spacing: -0.011em; }
+.t-body { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; font-weight: 400; letter-spacing: -0.011em; }
+.t-body-strong { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; font-weight: 600; letter-spacing: -0.011em; }
+.t-small { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; font-weight: 400; letter-spacing: -0.006em; }
+.t-micro { font-family: var(--font-sans); font-size: 13px; line-height: 1.5; font-weight: 400; letter-spacing: 0em; }
+.t-figure { font-family: var(--font-sans); font-size: 48px; line-height: 1.0; font-weight: 600; letter-spacing: -0.022em; font-feature-settings: "calt", "cv05", "tnum"; }
+/* App (Project OS) */
+.ui { font-family: var(--font-sans); font-size: 13px; line-height: 1.4; font-weight: 500; letter-spacing: 0em; }
+.ui-regular { font-family: var(--font-sans); font-size: 13px; line-height: 1.4; font-weight: 400; letter-spacing: 0em; }
+.ui-small { font-family: var(--font-sans); font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: 0em; }
+.ui-micro { font-family: var(--font-sans); font-size: 11px; line-height: 1.3; font-weight: 500; letter-spacing: 0em; }
+.ui-title { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.012em; }
+.ui-heading { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.011em; }
+.ui-body { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 400; letter-spacing: -0.011em; }
+/* Code: der einzige Stil in Geist Mono */
+.t-label { font-family: var(--font-sans); font-size: 13px; line-height: 1.4; font-weight: 500; letter-spacing: 0em; font-feature-settings: "calt", "cv05", "tnum"; }
+.t-code { font-family: var(--font-mono); font-size: 13px; line-height: 1.5; font-weight: 400; letter-spacing: 0em; }

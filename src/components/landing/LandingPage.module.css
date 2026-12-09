@@ -1,192 +1,183 @@
-/* Landing page (site mode `landing`). Tokens come from landing-tokens.css. */
+/*
+ * Landing page (site mode `landing`), CD 2027 dark.
+ * Only roles and sizes from src/styles/cd-2027, no colour values.
+ * Breakpoints: desktop ≥ 1024 px, tablet 640 to 1023 px, mobile < 640 px.
+ */
 
 .page {
   min-height: 100svh;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0 24px;
   display: flex;
   flex-direction: column;
-  color: var(--fg);
-  font-family: var(--font-nohemi), "Outfit", system-ui, sans-serif;
-  font-weight: 300;
-  letter-spacing: 0.03em;
+  color: var(--text-primary);
 }
 
 .main {
   flex: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 64px 0;
-  animation: fadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  align-items: center; /* content sits vertically centred above the footer */
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.content {
+  width: 100%;
+  max-width: var(--size-container);
+  margin: 0 auto;
+  padding: var(--space-128) var(--size-inset) var(--space-96);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .portrait {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-lg);
   object-fit: cover;
-  margin-bottom: 32px;
+  display: block;
+  margin-bottom: var(--space-32);
 }
 
 .eyebrow {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--mint);
-  margin-bottom: 20px;
+  color: var(--link);
+  margin-bottom: var(--space-16);
 }
 
+/* t-display: Host Grotesk 400, 64 px, line height 1.0, tracking -0.03em. */
 .title {
-  font-size: clamp(38px, 7vw, 60px);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
-  color: var(--fg);
+  color: var(--text-primary);
+  margin: 0;
 }
 
 .title em {
   font-style: normal;
-  color: var(--mint);
-  white-space: nowrap; /* keep "coolen Leuten." on one line */
+  color: var(--link);
 }
 
+/* t-lead: Inter 400, 24 px, line height 1.4. Muted on purpose. */
 .intro {
-  margin-top: 24px;
-  max-width: 52ch;
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--muted);
+  margin-top: var(--space-32);
+  max-width: var(--size-measure);
+  color: var(--text-secondary);
 }
 
 .intro a {
-  color: var(--fg);
+  color: var(--link);
   text-decoration: underline;
-  text-decoration-color: var(--mint);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: color 200ms ease-out;
+  text-decoration-thickness: var(--border-width);
+  text-underline-offset: 3px;
+  border-radius: var(--radius-xs);
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 .intro a:hover {
-  color: var(--mint);
+  color: var(--link-hover);
+}
+
+.intro a:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
 }
 
 .buttons {
-  margin-top: 40px;
-  width: 100%;
-  /* Three equal-width buttons that together fill the text column. */
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  margin-top: var(--space-48);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
 }
 
+/* Pill, 44 px, Inter 500 15 px. States only change colour, in 100 ms. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 13px 16px;
+  gap: var(--space-8);
+  height: var(--size-control-lg);
+  padding: 0 20px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.006em;
   white-space: nowrap;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 300;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
   text-decoration: none;
+  /* Only colours fade. The focus ring (box-shadow) appears at once. */
   transition:
-    background-color 200ms ease-out,
-    border-color 200ms ease-out,
-    color 200ms ease-out;
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
-.secondary {
-  background: transparent;
-  /* Mint like the link underlines, so the outline stays visible over the glow. */
-  border: 1.5px solid var(--mint);
-  color: var(--fg);
-}
-
-.secondary svg {
-  color: var(--mint);
-}
-
-.secondary:hover,
-.secondary:focus-visible {
-  background: rgba(115, 226, 167, 0.1); /* --mint at 10% */
+.button:focus-visible {
+  outline: none;
 }
 
 .primary {
-  background: var(--mint);
-  border: 1.5px solid var(--mint); /* same height as the outline buttons */
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.primary:hover,
+.primary:hover {
+  background: var(--accent-hover);
+}
+
+.primary:active {
+  background: var(--accent-pressed);
+}
+
 .primary:focus-visible {
-  background: var(--mint-hover);
-  border-color: var(--mint-hover);
+  box-shadow: var(--shadow-focus);
 }
 
-.button:focus-visible,
-.intro a:focus-visible,
-.footer a:focus-visible {
-  outline: 2px solid var(--mint);
-  outline-offset: 3px;
+/* Secondary: no fill, 1 px inner rule and icon in mint. */
+.secondary {
+  background: transparent;
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 var(--border-width) var(--accent-strong);
 }
 
-.footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px 24px;
-  border-top: 1px solid var(--border);
-  padding: 24px 0 32px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
+.secondary svg {
+  color: var(--accent-strong);
 }
 
-.footer a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 200ms ease-out;
-  /* Larger tap target without changing the layout. */
-  display: inline-block;
-  padding: 12px 0;
-  margin: -12px 0;
+.secondary:hover {
+  background: var(--bg-hover);
 }
 
-.footer a:hover {
-  color: var(--mint);
+.secondary:focus-visible {
+  box-shadow:
+    inset 0 0 0 var(--border-width) var(--accent-strong),
+    var(--shadow-focus);
 }
 
-/* Below the full column width the labels no longer fit in a third. */
+/* Tablet */
+@media (max-width: 1023px) {
+  .content {
+    padding-left: var(--space-24);
+    padding-right: var(--space-24);
+  }
+
+  .title {
+    font-size: 52px;
+    letter-spacing: -0.025em;
+  }
+
+  .intro {
+    font-size: 20px;
+  }
+}
+
+/* Mobile */
 @media (max-width: 639px) {
-  .buttons {
-    grid-template-columns: 1fr;
+  .content {
+    padding: var(--space-96) 20px var(--space-96);
   }
 
-  .button {
-    padding: 15px 24px;
+  .title {
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
   }
-}
 
-@media (max-width: 519px) {
-  .footer {
-    flex-direction: column;
+  .intro {
+    font-size: 18px;
   }
 }

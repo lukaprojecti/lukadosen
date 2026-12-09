@@ -1,31 +1,38 @@
 /*
- * Projecti design tokens (dark), active only in site mode `landing`.
- * Imported globally but scoped to html[data-site-mode="landing"], so the
- * full site is untouched. The legacy --foreground/--muted/--border/--accent
- * vars are remapped too, so /legal and the 404 follow the dark palette.
+ * lukadosen.ch, site mode `landing`: what the CD 2027 token files leave to
+ * the project. Loaded after src/styles/cd-2027/*.css and scoped like them to
+ * html[data-site-mode="landing"], so the dormant full mode is untouched.
+ * No colour values here, only roles and steps from projecti-tokens.css.
  */
 html[data-site-mode="landing"] {
-  color-scheme: dark;
-  --canvas: #0e1411;
-  --ink: #0f2318;
-  --mint: #73e2a7;
-  --mint-hover: #5fce95;
-  --fg: #f2f7f0;
-  --muted: #9fb2a6;
-  --border: #24322b;
-  /* Soft green light for the moving glow below. */
+  /* next/font sets --font-host-grotesk and --font-inter on <html>. */
+  --font-sans: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-host-grotesk), "Host Grotesk", Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Soft green light for the moving glow below (kept by Luka, 09.12.2026),
+     mixed from the CD greens instead of fixed colour values. */
   --schimmer: radial-gradient(
     circle closest-side,
-    rgba(115, 226, 167, 0.2) 0%,
-    rgba(28, 124, 84, 0.09) 58%,
-    rgba(28, 124, 84, 0) 100%
+    color-mix(in srgb, var(--green-400) 18%, transparent) 0%,
+    color-mix(in srgb, var(--green-600) 9%, transparent) 58%,
+    transparent 100%
   );
+}
 
-  --base: var(--canvas);
-  --background: var(--canvas);
-  --surface: var(--canvas);
-  --foreground: var(--fg);
-  --accent: var(--ink);
+/* Inter base settings from the CD: calt, cv05, optical size automatic. */
+html[data-site-mode="landing"] body {
+  font-family: var(--font-sans);
+  font-feature-settings: "calt", "cv05";
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+}
+
+html[data-site-mode="landing"] ::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /*
@@ -37,6 +44,7 @@ html[data-site-mode="landing"] {
  * (translate, transform, scale), so the GPU animates it without per-frame
  * style work. The wrapper becomes its own stacking context so the glow
  * (z-index -1) stays above the body background but behind the content.
+ * With reduced motion the glow stands still.
  */
 html[data-site-mode="landing"] [data-schimmer] {
   position: relative;
@@ -65,6 +73,12 @@ html[data-site-mode="landing"] [data-schimmer]::before {
     animation: none;
     will-change: auto; /* static glow, no need to keep a GPU layer */
   }
+
+  html[data-site-mode="landing"] *,
+  html[data-site-mode="landing"] *::before,
+  html[data-site-mode="landing"] *::after {
+    transition: none !important;
+  }
 }
 
 @media print {
@@ -86,9 +100,4 @@ html[data-site-mode="landing"] [data-schimmer]::before {
 @keyframes schimmer-breathe {
   from { scale: 0.88; }
   to { scale: 1.15; }
-}
-
-html[data-site-mode="landing"] ::selection {
-  background: var(--mint);
-  color: var(--ink);
 }

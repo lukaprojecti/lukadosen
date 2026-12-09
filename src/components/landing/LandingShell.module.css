@@ -1,25 +1,49 @@
+/* /legal in site mode `landing`, CD 2027 dark. Same container as the landing page. */
+
 .shell {
-  max-width: 720px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-primary);
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--size-container);
   margin: 0 auto;
-  padding: 48px;
-  color: var(--fg);
+  padding: var(--space-64) var(--size-inset) var(--space-96);
 }
 
 .back {
-  display: inline-block;
-  font-size: 14px;
-  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--size-control-lg);
+  color: var(--text-tertiary);
   text-decoration: none;
-  transition: color 200ms ease-out;
+  border-radius: var(--radius-xs);
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.back:hover,
+.back:hover {
+  color: var(--link-hover);
+}
+
 .back:focus-visible {
-  color: var(--mint);
+  outline: none;
+  box-shadow: var(--shadow-focus);
 }
 
-@media (max-width: 767px) {
-  .shell {
-    padding: 32px 20px;
+@media (max-width: 1023px) {
+  .content {
+    padding-left: var(--space-24);
+    padding-right: var(--space-24);
+  }
+}
+
+@media (max-width: 639px) {
+  .content {
+    padding: var(--space-48) 20px var(--space-64);
   }
 }
