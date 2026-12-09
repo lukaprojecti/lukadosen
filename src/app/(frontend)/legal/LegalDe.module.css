@@ -1,0 +1,70 @@
+/* /legal in site mode `landing`, CD 2027 dark. Text at most 680 px wide. */
+
+.header {
+  padding: var(--space-48) 0 var(--space-64);
+  max-width: var(--size-measure);
+}
+
+.h1 {
+  margin-top: var(--space-8);
+  color: var(--text-primary);
+}
+
+.section {
+  max-width: var(--size-measure);
+  padding-bottom: var(--space-64);
+}
+
+.h2 {
+  color: var(--text-primary);
+}
+
+.sectionTitle {
+  margin-top: var(--space-48);
+}
+
+.num {
+  color: var(--link);
+}
+
+.h3 {
+  margin-top: var(--space-4);
+  color: var(--text-primary);
+}
+
+.p {
+  margin-top: var(--space-16);
+  color: var(--text-secondary);
+}
+
+.pre {
+  white-space: pre-line;
+}
+
+.list {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.list li + li {
+  margin-top: var(--space-8);
+}
+
+.link {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere; /* the long opt-out URL must not widen the page at 320 px */
+  border-radius: var(--radius-xs);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--link-hover);
+}
+
+.link:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
