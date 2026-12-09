@@ -326,8 +326,8 @@ export default function LegalDe() {
         <p className={`t-prose ${styles.p} ${styles.pre}`}>{ADDRESS}</p>
         <p className={`t-prose ${styles.p}`}>
           E-Mail:{" "}
-          <a href="mailto:luka@projecti.ch" className={styles.link}>
-            luka@projecti.ch
+          <a href="mailto:hello@lukadosen.ch" className={styles.link}>
+            hello@lukadosen.ch
           </a>
           <br />
           Web:{" "}

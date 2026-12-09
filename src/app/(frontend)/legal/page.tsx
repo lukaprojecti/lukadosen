@@ -392,10 +392,10 @@ Switzerland`}
         <p style={bodyParagraph}>
           Email:{" "}
           <a
-            href="mailto:luka@projecti.ch"
+            href="mailto:hello@lukadosen.ch"
             style={{ color: "var(--foreground)", textUnderlineOffset: "3px" }}
           >
-            luka@projecti.ch
+            hello@lukadosen.ch
           </a>
           <br />
           Web:{" "}
