@@ -29,8 +29,8 @@ export default function LandingJsonLd() {
         description: HOME_DESCRIPTION,
         worksFor: {
           "@type": "Organization",
-          name: "Projecti GmbH",
-          url: "https://www.projecti.ch",
+          // Registered company name, as in the imprint.
+          name: "The Luka Dosen Labs",
         },
         sameAs: ["https://www.linkedin.com/in/lukadosen"],
       },
