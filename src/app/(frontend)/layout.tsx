@@ -75,15 +75,18 @@ export default async function RootLayout({
 }>) {
   const GA_ID = "G-E1M4KN3KLQ";
 
-  // Google Analytics (gtag.js) — Vercel production only. NODE_ENV is also
+  // Google Analytics 4 (gtag.js), Vercel production only. NODE_ENV is also
   // "production" on preview builds, so it can't tell them apart.
-  // Active in both site modes.
+  // Active in both site modes. The small inline stub defines gtag() and
+  // queues events in dataLayer at once (button clicks, see TrackedLink); the
+  // library itself loads when the page is idle (lazyOnload), so it is neither
+  // preloaded in <head> nor competing with the first screen.
   const analytics =
     process.env.VERCEL_ENV === "production" ? (
       <>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script id="gtag-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];

@@ -7,6 +7,8 @@ export type LandingLink = {
   href: string;
   icon: LandingIcon;
   variant: "primary" | "secondary";
+  /** GA4 `link_id` of the outbound click event. */
+  trackingId: string;
 };
 
 export const landingContent = {
@@ -28,9 +30,9 @@ export const landingContent = {
   },
   // The primary button comes first (CD 2027).
   links: [
-    { label: "Call buchen", href: "https://cal.com/luka-dosen/projecti", icon: "calendar", variant: "primary" },
-    { label: "Projecti besuchen", href: "https://projecti.ch", icon: "arrow-up-right", variant: "secondary" },
-    { label: "Vernetze dich", href: "https://www.linkedin.com/in/lukadosen", icon: "linkedin", variant: "secondary" },
+    { label: "Call buchen", href: "https://cal.com/luka-dosen/projecti", icon: "calendar", variant: "primary", trackingId: "call_buchen" },
+    { label: "Projecti besuchen", href: "https://projecti.ch", icon: "arrow-up-right", variant: "secondary", trackingId: "projecti_besuchen" },
+    { label: "Vernetze dich", href: "https://www.linkedin.com/in/lukadosen", icon: "linkedin", variant: "secondary", trackingId: "linkedin" },
   ] satisfies LandingLink[],
   notFound: {
     eyebrow: "Seite nicht gefunden",
