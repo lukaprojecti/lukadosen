@@ -15,8 +15,8 @@ import styles from "./LandingPage.module.css";
 export function LandingTitle({ lines, accent }: { lines: string[]; accent: string }) {
   return (
     <h1 className={`t-display ${styles.title}`}>
-      {lines.map((line) => (
-        <Fragment key={line}>
+      {lines.map((line, i) => (
+        <Fragment key={i}>
           {line}{" "}
           <br />
         </Fragment>

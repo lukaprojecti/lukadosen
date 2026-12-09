@@ -15,6 +15,9 @@ export const metadata: Metadata = buildMetadata({
   path: "/legal",
 });
 
+// The footer shows the current year; rebuild daily so it turns over on 1 January.
+export const revalidate = 86400;
+
 export default function LegalLayout({ children }: { children: React.ReactNode }) {
   // Landing mode has no .content-inner wrapper, so give the page its own.
   if (isLanding) return <LandingShell>{children}</LandingShell>;
